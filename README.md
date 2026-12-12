@@ -1,12 +1,16 @@
-<div align="center">
+<h1 align="center">M2Gaze: Multi-Occupant 3D Gaze Target Estimation Across Cabin and Road Views</h1>
 
-<h1>M2Gaze: Multi-Occupant 3D Gaze Target Estimation Across Cabin and Road Views</h1>
+<p align="center">
+  <a href="https://zixin-ma.github.io/M2Gaze/#abstract"><img src="https://img.shields.io/badge/Paper-Abstract-b31b1b" alt="Paper abstract"></a>
+  <a href="https://zixin-ma.github.io/M2Gaze/"><img src="https://img.shields.io/badge/Project%20Page-007ec6" alt="Project page"></a>
+  <a href="https://www.modelscope.cn/datasets/McCarthy/M2Gaze"><img src="https://img.shields.io/badge/ModelScope-Dataset-e6b800" alt="M2Gaze dataset on ModelScope"></a>
+  <a href="https://creativecommons.org/licenses/by-nc/4.0/"><img src="https://img.shields.io/badge/Dataset%20License-CC%20BY--NC%204.0-7cb719" alt="Dataset license — CC BY-NC 4.0"></a>
+</p>
 
-<a href="https://zixin-ma.github.io/M2Gaze/"><img src="https://img.shields.io/badge/Project%20Page-007ec6" alt="Project page"></a>
-<a href="https://www.modelscope.cn/datasets/McCarthy/M2Gaze"><img src="https://img.shields.io/badge/ModelScope-Dataset-e6b800" alt="M2Gaze on ModelScope"></a>
-<a href="pretrained/"><img src="https://img.shields.io/badge/M2GTE-Weights-367046" alt="Pretrained M2GTE"></a>
-
-</div>
+<p align="center">
+  <img src="assets/dataset.webp" width="90%" alt="M2Gaze camera layout, ten synchronized images, and distributions of head pose and gaze direction"><br>
+  <em>M2Gaze pairs ten synchronized cabin and road views with 3D gaze targets for each occupant.</em>
+</p>
 
 ## Installation
 
