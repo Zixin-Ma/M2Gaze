@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M2Gaze is a synthetic dataset and benchmark for multi-occupant 3D gaze target estimation across cabin and road views.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>M2Gaze: Multi-Occupant 3D Gaze Target Estimation Across Cabin and Road Views</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+    <header class="shell hero">
+      <h1 id="project-title">M2Gaze: Multi-Occupant 3D Gaze Target Estimation Across Cabin and Road Views</h1>
+      <p class="subtitle">A synthetic dataset and benchmark for cross-view 3D gaze localization.</p>
+      <nav class="project-links" aria-label="Project links">
+        <a href="#abstract">Abstract</a>
+        <a href="https://github.com/Zixin-Ma/M2Gaze">GitHub</a>
+        <a href="https://www.modelscope.cn/datasets/McCarthy/M2Gaze">Dataset</a>
+      </nav>
+
+      <figure class="paper-figure teaser" aria-labelledby="teaser-caption">
+        <a href="assets/dataset.webp" aria-label="Open the full-size Figure 2 from the M2Gaze paper">
+          <img src="assets/dataset.webp" width="1603" height="473" fetchpriority="high" alt="Overview of M2Gaze showing camera placements and viewing directions, ten synchronized images, and distributions of head pose and gaze direction">
+        </a>
+        <figcaption id="teaser-caption"><strong>Figure 2. M2Gaze overview.</strong> (a) Camera placements and fields of view. (b) Ten synchronized images. (c) Head pose (top) and gaze direction (bottom) of normalized face samples within the shown ranges. Warmer colors indicate higher sample density (log scale).</figcaption>
+      </figure>
+    </header>
+
+    <section class="shell section" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p class="prose">Cross-view gaze target estimation requires linking occupants to nearby cabin objects and distant road targets in a shared 3D space. However, existing driving datasets focus mainly on drivers and offer limited synchronized cabin–road observations paired with direct 3D gaze target annotations for multiple occupants. We therefore introduce M2Gaze, a synthetic dataset providing ten synchronized views, directly recorded gaze and 3D target positions for each occupant, and corresponding 2D projections. These paired annotations support an identity-disjoint benchmark that jointly evaluates 2D projection and 3D localization, revealing differences in spatial accuracy that similar projection errors can conceal. To assess the value of 3D annotations for cross-view localization, we introduce a reference baseline. It uses estimated gaze to generate scene-surface candidates and learns to select 3D targets using geometry and appearance. Controlled experiments on M2Gaze show that direct 3D supervision improves spatial localization over multi-view 2D supervision. On the real-scene Multi-View Gaze Target (MVGT) dataset, the baseline achieves a mean normalized 2D localization error of 0.162, compared with 0.180 for the Crossview-fine-tuned MVGT model. Experiments on Look Both Ways (LBW) further demonstrate M2Gaze’s value as additional training data for adapting gaze target estimation to real driving.</p>
+    </section>
+
+    <section class="section section-tinted" id="dataset" aria-labelledby="dataset-title">
+      <div class="shell">
+        <h2 id="dataset-title">M2Gaze Dataset</h2>
+        <p class="section-intro">Four cabin and six exterior cameras capture each scene at the same instant. The dataset spans gaze targets on traffic participants, roads and their surroundings, other occupants, and cabin components.</p>
+        <dl class="statistics" aria-label="M2Gaze dataset scale">
+          <div><dt>Synchronized views</dt><dd>10</dd></div>
+          <div><dt>Gaze events</dt><dd>19,800</dd></div>
+          <div><dt>Occupant identities</dt><dd>24</dd></div>
+          <div><dt>Target categories</dt><dd>11</dd></div>
+        </dl>
+        <figure class="paper-figure">
+          <div class="view-pair">
+            <div class="view-panel">
+              <img src="assets/cabin.webp" width="696" height="391" loading="lazy" alt="Front passenger and driver with projected binocular gaze directions in the vehicle cabin">
+              <span>Cabin view</span>
+            </div>
+            <div class="view-panel">
+              <img src="assets/road.webp" width="694" height="391" loading="lazy" alt="A synchronized road view marked with each occupant’s projected 3D gaze target">
+              <span>Road view</span>
+            </div>
+          </div>
+          <figcaption>Cross-view annotations pair the occupants’ gaze directions in the cabin with their 3D targets projected into the synchronized road view. Blue marks the front passenger, and orange marks the driver.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell section" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">M2GTE Architecture</h2>
+      <figure class="paper-figure">
+        <a href="assets/method.webp" aria-label="Open the full-size M2GTE method diagram">
+          <img src="assets/method.webp" width="1733" height="637" loading="lazy" alt="Person and scene modules generate surface candidates. Geometry and visible-view appearance are encoded and passed to a transformer that selects a 3D gaze target.">
+        </a>
+        <figcaption>Given synchronized RGB images and camera calibration, the person and scene modules generate surface candidates. The learned selector combines candidate geometry with appearance from visible views and projects the selected 3D target back into the cameras.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section section-tinted" id="results" aria-labelledby="results-title">
+      <div class="shell">
+        <h2 id="results-title">Benchmark Results</h2>
+        <p class="section-intro">Results across three identity-disjoint folds of M2Gaze. Lower errors are better.</p>
+        <div class="benchmark">
+          <div class="comparisons">
+            <section aria-labelledby="methods-title">
+              <h3 id="methods-title">2D projection and 3D localization</h3>
+              <p>MVGT and M2GTE have similar 2D errors. M2GTE achieves <strong>54.7% lower median relative 3D error</strong> than MVGT.</p>
+              <table class="method-comparison" aria-label="Relative 2D and 3D errors on M2Gaze, Table 1">
+                <thead>
+                  <tr><th scope="col">Relative error</th><th scope="col">MVGT</th><th scope="col">M2GTE</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">2D mean</th><td>0.064</td><td>0.061</td></tr>
+                  <tr><th scope="row">2D median</th><td>0.037</td><td>0.040</td></tr>
+                  <tr><th scope="row">3D mean</th><td>1.116</td><td>0.837</td></tr>
+                  <tr class="highlight"><th scope="row">3D median</th><td>0.435</td><td><strong>0.197</strong></td></tr>
+                </tbody>
+              </table>
+              <p class="protocol">Table 1. We pool predictions across held-out identities from one run per fold.</p>
+            </section>
+
+            <section aria-labelledby="supervision-title">
+              <h3 id="supervision-title">Effect of 3D supervision</h3>
+              <p>Direct 3D supervision reduces <strong>mean relative 3D error by 40.9%</strong> compared with multi-view 2D supervision.</p>
+              <figure class="error-chart" aria-labelledby="chart-title">
+                <figcaption id="chart-title">Mean relative 3D error</figcaption>
+                <dl>
+                  <div>
+                    <dt>Single-view 2D</dt>
+                    <dd><meter min="0" max="2" value="1.869" aria-hidden="true"></meter>1.869</dd>
+                  </div>
+                  <div>
+                    <dt>Multi-view 2D</dt>
+                    <dd><meter min="0" max="2" value="1.620" aria-hidden="true"></meter>1.620</dd>
+                  </div>
+                  <div class="direct">
+                    <dt>Direct 3D</dt>
+                    <dd><meter min="0" max="2" value="0.957" aria-hidden="true"></meter>0.957</dd>
+                  </div>
+                </dl>
+              </figure>
+              <p class="protocol">Table 4. Only position supervision varies. Results are averaged over three seeds.</p>
+            </section>
+          </div>
+
+          <details class="full-results">
+            <summary>Full benchmark table</summary>
+            <p class="table-title" id="full-table-title">Table 1. Joint 2D and 3D evaluation on M2Gaze</p>
+            <div class="table-scroll" role="region" aria-label="All methods and metrics on M2Gaze" tabindex="0">
+              <table aria-labelledby="full-table-title" aria-describedby="metrics-note">
+                <thead>
+                  <tr>
+                    <th scope="col" rowspan="2">Method</th>
+                    <th scope="colgroup" colspan="2">Rel. 2D ↓</th>
+                    <th scope="col" rowspan="2">IFR (%) ↑</th>
+                    <th scope="colgroup" colspan="2">Rel. 3D ↓</th>
+                    <th scope="col" rowspan="2">OR (%) ↑</th>
+                    <th scope="colgroup" colspan="2">Angle (°) ↓</th>
+                  </tr>
+                  <tr>
+                    <th scope="col">Mean</th><th scope="col">Median</th>
+                    <th scope="col">Mean</th><th scope="col">Median</th>
+                    <th scope="col">Mean</th><th scope="col">Median</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">GazeTR</th><td>0.252</td><td>0.257</td><td>25.8</td><td>1.038</td><td>0.961</td><td>68.9</td><td>24.003</td><td>21.054</td></tr>
+                  <tr><th scope="row">GaT</th><td>0.184</td><td>0.155</td><td>51.4</td><td>2.133</td><td>0.805</td><td>67.9</td><td>14.915</td><td>12.798</td></tr>
+                  <tr><th scope="row">3DGazeNet</th><td>0.206</td><td>0.182</td><td>53.1</td><td>1.205</td><td>0.863</td><td>79.4</td><td>14.803</td><td>12.807</td></tr>
+                  <tr><th scope="row">UG-X</th><td>0.264</td><td>0.257</td><td>43.4</td><td>0.982</td><td>0.921</td><td>81.8</td><td>17.403</td><td>15.973</td></tr>
+                  <tr><th scope="row">UG-J</th><td>0.186</td><td>0.164</td><td>64.4</td><td>1.182</td><td>0.787</td><td>82.9</td><td>11.613</td><td>9.901</td></tr>
+                  <tr><th scope="row">UG-J + MinAng</th><td>0.191</td><td>0.164</td><td>77.9</td><td>1.590</td><td>0.795</td><td><strong>99.9</strong></td><td>12.049</td><td>10.007</td></tr>
+                  <tr><th scope="row">MVGT</th><td>0.064</td><td><strong>0.037</strong></td><td>—</td><td>1.116</td><td>0.435</td><td>—</td><td>7.632</td><td>3.749</td></tr>
+                  <tr class="highlight"><th scope="row">M2GTE</th><td><strong>0.061</strong></td><td>0.040</td><td><strong>95.1</strong></td><td><strong>0.837</strong></td><td><strong>0.197</strong></td><td><strong>99.9</strong></td><td><strong>6.148</strong></td><td><strong>3.654</strong></td></tr>
+                  <tr class="oracle"><th scope="row">Oracle</th><td>0.046</td><td>0.026</td><td>97.2</td><td>0.120</td><td>0.064</td><td>99.9</td><td>4.729</td><td>2.347</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p id="metrics-note" class="protocol">IFR measures the in-frame prediction rate. OR measures the valid 3D output rate. Bold values mark the best results in each column, excluding Oracle. A dash indicates an unreported rate.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" aria-labelledby="qualitative-title">
+      <h2 id="qualitative-title">Qualitative Results</h2>
+      <div class="transfer">
+        <figure class="paper-figure">
+          <a href="assets/mvgt.webp" aria-label="Open the full-size MVGT results figure">
+            <img src="assets/mvgt.webp" width="813" height="501" loading="lazy" alt="Ground truth and predicted gaze target positions across four indoor scenes from MVGT">
+          </a>
+          <figcaption><strong>Real-scene localization on MVGT.</strong> M2GTE achieves a mean normalized 2D error of 0.162, compared with 0.180 for MVGT-C.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <a href="assets/lbw.webp" aria-label="Open the full-size LBW results figure">
+            <img src="assets/lbw.webp" width="834" height="501" loading="lazy" alt="Ground truth and predicted gaze targets in driving scenes before and after M2Gaze driver fine-tuning">
+          </a>
+          <figcaption><strong>Adaptation to real driving on LBW.</strong> Fine-tuning on M2Gaze driver examples reduces mean relative 2D error by 23.4% compared with continued LBW-only training under the matched protocol.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
