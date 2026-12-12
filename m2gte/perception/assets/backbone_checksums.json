@@ -1,0 +1,26 @@
+{
+  "dino_model.safetensors": {
+    "bytes": 86362376,
+    "sha256": "2a1ec16ae28ffa07bc0ead0241ee7df9fc26451fe6f9f839b7b3afa0a906b040"
+  },
+  "loftr_indoor_ds_new.ckpt": {
+    "bytes": 46355053,
+    "sha256": "be9ff88b323ec27889114719f668ae41aff7034b56a4c4acbd46b8b180b87ed3"
+  },
+  "moge_model.pt": {
+    "bytes": 1481333394,
+    "sha256": "9b41b7b9f65ad80aab7ad686f5e9cc0d1fd33f1964022618dfbcd52fc1fb7925"
+  },
+  "sam2.1_hiera_tiny.pt": {
+    "bytes": 156008466,
+    "sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+  },
+  "unigaze/data/face_model.txt": {
+    "bytes": 3843,
+    "sha256": "1d1dc496bc16908cdb03cadf6028114e3304cee2a7457dcb3024e461530c638b"
+  },
+  "unigaze_h14_joint.safetensors": {
+    "bytes": 2528232848,
+    "sha256": "a336e7234738e9a9517fc6af7a9bc69cee16958388ad648d48c0f6b0df42ac8f"
+  }
+}

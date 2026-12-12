@@ -1,0 +1,49 @@
+# Python environments, builds and test caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-*/
+venv/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Native builds
+*.so
+*.dll
+*.dylib
+*.o
+*.obj
+
+# Local data, weights and generated predictions
+/M2Gaze_data/
+/M2Gaze_download/
+/data/
+/weights/
+/checkpoints/
+/m2gte_work/
+/predictions.json
+/outputs/
+/runs/
+/wandb/
+*.npz
+*.pt
+!/pretrained/group_01.pt
+!/pretrained/group_02.pt
+!/pretrained/group_03.pt
+*.pth
+*.ckpt
+*.safetensors
+*.zip
+
+# Local configuration
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

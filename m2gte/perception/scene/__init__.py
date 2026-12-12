@@ -1,0 +1,1 @@
+"""Scene components for perception."""

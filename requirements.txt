@@ -1,0 +1,6 @@
+torch>=2.5,<3
+numpy>=1.26,<3
+scipy>=1.13
+opencv-python-headless>=4.10
+PyYAML>=6
+filelock>=3.13

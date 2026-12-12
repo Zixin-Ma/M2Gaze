@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this software version when using the M2GTE reference implementation."
+type: software
+title: "M2Gaze: M2GTE reference implementation for multi-occupant 3D gaze target estimation"
+authors:
+  - name: "M2Gaze contributors"
+version: "0.1"
+repository-code: "https://github.com/Zixin-Ma/M2Gaze"
+url: "https://zixin-ma.github.io/M2Gaze/"
+keywords:
+  - gaze target estimation
+  - multi-view geometry
+  - in-cabin perception

@@ -1,0 +1,84 @@
+# Parameters for frozen perception and per-occupant candidate construction.
+perception:
+  data_root: null
+  cache_root: null
+  gaze_preprocessing:
+    detector_scale: 0.5
+    max_head_angle_deg: null
+  max_side: 640
+  unigaze:
+    repo: ''
+    weights: null
+    model_name: unigaze_h14_joint
+  moge:
+    repo: ''
+    weights: null
+    num_tokens: 1200
+    refine_steps: 3
+  dino:
+    weights: null
+  scene:
+    window_polygons: assets/window_apertures.json
+    mask_margin_px: 0
+    mask_fill_bgr:
+    - 0
+    - 0
+    - 0
+    window_mask_root: null
+    foreground_keep_root: null
+  frame_keys: null
+  multiview_geometry:
+    max_features: 8000
+    min_view_matches: 4
+    max_reprojection_px: 1.5
+    prior_weight: 1.5
+    exterior_original_scale_only: true
+    exterior_triangulation_scale: false
+    exterior_guided_matches: false
+  cabin_warmup:
+    frame_keys: []
+    person_mask_root: null
+    mesh_stride: 2
+    mesh_edge_ratio: 1.1
+    static_geometry_cache: null
+    static_rgb_constraints:
+      weights: null
+      device: cuda
+      min_view_matches: 4
+      prior_weight: 0.25
+      max_anchor_distance_px: 48.0
+  runtime_performance:
+    max_gaze_batch: 128
+    max_depth_batch: 64
+    max_dino_batch: 256
+    image_workers: 6
+    image_prefetch: 64
+    batch_tuning_root: null
+    prepared_scene_cache: true
+    prepared_scene_root: null
+candidates:
+  preprocessing:
+    half_angle_deg: 20.0
+    dedup_m: 0.001
+  first_hit:
+    angular_step_deg: 2.0
+    face_center_step_deg: 0.5
+    surface_center_stride: 2
+    surface_center_selection: conservative_blocks
+    surface_center_block_size: 16
+    near_m: 0.2
+    far_m: 200.0
+    preserve_face_rays: true
+    axis_density_function: gaussian
+    axis_density_sigma_deg: 10.0
+    axis_density_amplitude: 3.0
+    axis_density_floor: 0.5
+    depth_edge_relative: 0.05
+    depth_edge_absolute_m: 0.08
+    min_view_support: 1
+    depth_block_skip: true
+    candidate_budget:
+      max_candidates: 2048
+      radial_bin_deg: 4.0
+      azimuth_bins: 16
+      seed: 17
