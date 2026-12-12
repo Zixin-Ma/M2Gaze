@@ -16,11 +16,13 @@ M2Gaze is a synthetic dataset for localizing where drivers and passengers look i
 
 ## Where to start
 
+The project overview is public. [Request access](https://www.modelscope.cn/datasets/McCarthy/M2Gaze) before downloading any data. Once approved, sign in to ModelScope with the same account to use the HTML and ZIP links below.
+
 | Goal | Resource | Download |
 | --- | --- | ---: |
 | See the camera layout and annotations | [Project overview](https://zixin-ma.github.io/M2Gaze/#dataset) | None |
-| Browse paired views by seat and target | [Offline explorer](#sample-explorer) | 5.98 MiB |
-| Read an original frame with Python | [Ten-camera sample](#first-sample) | 34.09 MiB |
+| Browse paired views by seat and target | [Offline explorer](#sample-explorer) | [HTML · 5.98 MiB](https://www.modelscope.cn/datasets/McCarthy/M2Gaze/resolve/master/examples/M2Gaze.html?view=false) |
+| Read an original frame with Python | [Ten-camera sample](#first-sample) | [ZIP · 34.09 MiB](https://www.modelscope.cn/datasets/McCarthy/M2Gaze/resolve/master/examples/M2Gaze_sample.zip?view=false) |
 | Inspect preview events in a table | [Parquet preview](#preview-table) | 4.53 MiB |
 | Reproduce the three-fold benchmark | [All three archives](#full-download) | 201.31 GiB |
 
@@ -47,7 +49,7 @@ Sign in to ModelScope and submit the form on the [ModelScope dataset page](https
 
 > **Example · R2 Master's student / U4 Thesis**  My thesis examines whether adding road views reduces 3D localization error for driver gaze targets. I will use the ten RGB views, camera calibration and target coordinates to report errors for each of the three identity-disjoint folds.
 
-Install the ModelScope client and enter the approved account's token at the prompt. Start each section in the same working directory unless indicated otherwise.
+For command-line downloads, install the ModelScope client and enter the approved account's token at the prompt. Start each section in the same working directory unless indicated otherwise.
 
 ```bash
 python -m pip install -U modelscope
@@ -55,6 +57,8 @@ modelscope login
 ```
 
 ## Sample explorer
+
+[Download the explorer](https://www.modelscope.cn/datasets/McCarthy/M2Gaze/resolve/master/examples/M2Gaze.html?view=false) and open `M2Gaze.html` to browse 36 gaze events. You can also download it from the command line.
 
 ```bash
 modelscope download McCarthy/M2Gaze examples/M2Gaze.html --repo-type dataset --local-dir M2Gaze_demo
@@ -65,6 +69,8 @@ Open `M2Gaze_demo/examples/M2Gaze.html` in a browser. The explorer works offline
 ## First sample
 
 The sample contains the ten original PNGs for frame 1 of `group_01/run_01`, calibration, annotation rows for all four occupants and the reader. Extraction and reading require only Python 3.10+ and its standard library.
+
+If you [download the ZIP in your browser](https://www.modelscope.cn/datasets/McCarthy/M2Gaze/resolve/master/examples/M2Gaze_sample.zip?view=false), save it in `M2Gaze_demo/examples/` and skip the first command.
 
 ```bash
 modelscope download McCarthy/M2Gaze examples/M2Gaze_sample.zip --repo-type dataset --local-dir M2Gaze_demo
