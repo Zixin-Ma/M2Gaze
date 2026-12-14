@@ -10,7 +10,7 @@ import torch
 
 from benchmark.cache import Inputs, associate, pack
 from benchmark.data import GROUPS, HERE, read_gzip
-from benchmark.selector import load_selector, predict_group
+from benchmark.selector import predict_group
 from evaluate import score
 from train import train_fold
 
@@ -23,9 +23,9 @@ class TestBenchmark(unittest.TestCase):
         self.assertEqual(sum(bool(v) for v in cameras.values()), 19797)
         self.assertEqual(len(saved), 19785)
         self.assertTrue(set(saved) <= set(cameras))
-        for group in GROUPS:
+        for group, expected in zip(GROUPS, (6595, 6596, 6594)):
             self.assertEqual(sum(k.startswith(group + "/") for k in cameras), 6600)
-            load_selector(HERE.parent / "pretrained", group, torch.device("cpu"))
+            self.assertEqual(sum(k.startswith(group + "/") for k in saved), expected)
 
     def test_iou_matching(self):
         left = {"V1": [0, 0, 10, 10]}

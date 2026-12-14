@@ -27,13 +27,19 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--replay", action="store_true",
                       help="Re-score saved held-out predictions without running a model")
-    mode.add_argument("--checkpoints", type=Path, help="Folder with group_01.pt through group_03.pt")
+    mode.add_argument("--checkpoints", type=Path, default=Path("checkpoints"),
+                      help="Folder with group_01.pt through group_03.pt (default: checkpoints/)")
     parser.add_argument("--output", type=Path, help="JSON report path")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--device", help="Inference device (default: CUDA if available)")
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error("Batch size must be positive")
+    if not args.replay:
+        missing = [f"{g}.pt" for g in GROUPS if not (args.checkpoints / f"{g}.pt").is_file()]
+        if missing:
+            parser.error(f"Missing {', '.join(missing)} in {args.checkpoints}. "
+                         "Run python train.py or specify --checkpoints DIR.")
     tasks = load_tasks(args.data_root)
     if args.replay:
         mode_name = "replay"
@@ -46,8 +52,8 @@ def main():
         from benchmark.selector import predict_group
 
         device = torch.device(args.device or ("cuda" if torch.cuda.is_available() else "cpu"))
-        folder = args.checkpoints or HERE.parent / "pretrained"
-        mode_name = "custom" if args.checkpoints else "pretrained"
+        folder = args.checkpoints
+        mode_name = "custom"
         cache = Inputs(args.work_dir, tasks)
         predictions = {}
         for group in GROUPS:

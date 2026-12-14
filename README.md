@@ -24,19 +24,22 @@ Extract all three [M2Gaze](https://www.modelscope.cn/datasets/McCarthy/M2Gaze) g
 python prepare.py
 ```
 
-## Evaluation
-
-Evaluate the [pretrained M2GTE selectors](guides/checkpoints.md#m2gte-selector) on their held-out groups.
-
-```bash
-python evaluate.py
-```
-
 ## Training
 
-Train M2GTE from scratch on [all three folds](guides/reproduction.md#train-and-evaluate), then evaluate the resulting checkpoints.
+Train M2GTE from scratch on [all three folds](guides/reproduction.md#train-and-evaluate).
 
 ```bash
 python train.py
+```
+
+## Evaluation
+
+Evaluate the [checkpoints](guides/checkpoints.md#m2gte-selector) saved by `train.py` on their held-out groups.
+
+```bash
 python evaluate.py --checkpoints checkpoints
 ```
+
+## TODO
+
+- [ ] Release pretrained M2GTE checkpoints for all three folds after paper acceptance.

@@ -58,12 +58,12 @@ The last line printed by `prepare` gives the path to `inputs.json` inside a cach
 
 ## Predict from prepared inputs
 
-Replace the manifest path with the one printed by `prepare`. For the group 01 example, use the included [group 01 checkpoint](checkpoints.md#m2gte-selector). Prediction defaults to CPU.
+Replace the manifest path with the one printed by `prepare`. For the group 01 example, use the [checkpoint](checkpoints.md#m2gte-selector) trained on groups 02 and 03. Prediction defaults to CPU.
 
 ```sh
 python -m m2gte.perception predict \
   --manifest /path/to/inputs.json \
-  --checkpoint pretrained/group_01.pt \
+  --checkpoint checkpoints/group_01.pt \
   --output ./predictions.json
 ```
 

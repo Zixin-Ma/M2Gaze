@@ -25,6 +25,7 @@ htmlcov/
 /data/
 /weights/
 /checkpoints/
+/pretrained/
 /m2gte_work/
 /predictions.json
 /outputs/
@@ -32,9 +33,6 @@ htmlcov/
 /wandb/
 *.npz
 *.pt
-!/pretrained/group_01.pt
-!/pretrained/group_02.pt
-!/pretrained/group_03.pt
 *.pth
 *.ckpt
 *.safetensors

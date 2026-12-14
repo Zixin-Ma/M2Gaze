@@ -2,7 +2,7 @@
 
 # Model weights
 
-This release includes the three trained [selector checkpoints](#m2gte-selector). RGB preparation additionally requires five frozen perception models. Obtain them with [the download helper](installation.md#download-and-check-weights) or manually from the sources below. Follow the upstream usage terms.
+RGB preparation requires five frozen perception models. Obtain them with [the download helper](installation.md#download-and-check-weights) or manually from the sources below. Follow the upstream usage terms.
 
 ## Frozen perception models
 
@@ -41,9 +41,9 @@ The checker reads local files in chunks and exits with a nonzero status if anyth
 
 ## M2GTE selector
 
-The [pretrained directory](../pretrained/) contains `group_01.pt`, `group_02.pt` and `group_03.pt`. Each file is named for its held-out group and contains the original epoch-30 model parameters, model options, seed, epoch and held-out group. Optimizer state and machine-specific paths have been removed. The standalone `predict` command reads two entries.
+[Train all three folds](reproduction.md#train-and-evaluate) to create `checkpoints/group_01.pt`, `group_02.pt` and `group_03.pt`. Each file is named for its held-out group and contains the selector parameters and training metadata. The standalone `predict` command reads two entries.
 
 - `model_options` contains the [CandidateTransformer](../m2gte/model.py) constructor arguments. The optional `position_encoding` defaults to `direction_log_balanced`.
 - `model` contains the corresponding PyTorch state dictionary. The loader checks all parameter names and shapes.
 
-Use `python evaluate.py` for automatic fold selection. To score an individual capture with the standalone [predict command](inference.md#predict-from-prepared-inputs), select the checkpoint named for that capture’s group.
+Run `python evaluate.py --checkpoints checkpoints` to evaluate all three folds. To score an individual capture with the standalone [predict command](inference.md#predict-from-prepared-inputs), select the checkpoint named for that capture’s group.
