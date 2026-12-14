@@ -1,70 +1,72 @@
-[M2Gaze](../README.md) / Environment
+[M2Gaze](../README.md) / Installation
 
-# Environment setup
+# Installation
 
-Run the commands from the repository root on Linux with CUDA and a C++17 compiler. The scene and gaze models require separate Python environments because they use different versions of `timm`.
+Use Linux with an NVIDIA GPU, the CUDA toolkit, a C++17 compiler, Git and Conda. Run all commands from the repository root in Bash.
 
 ## RGB preparation
 
-Create the scene environment from the repository root.
+The scene and UniGaze models require different versions of `timm`. Keep the `m2gaze` environment active. The preparation script starts `.venv-gaze` automatically.
 
 ```bash
 conda create -n m2gaze python=3.11 -y
 conda activate m2gaze
-```
-
-Create the gaze environment with the same Python version. Install matching CUDA builds of PyTorch and torchvision in each environment. The example below uses CUDA 12.8. Select a different compatible build using the [PyTorch installer](https://pytorch.org/get-started/locally/) if needed.
-
-```bash
 python -m venv .venv-gaze
-for py in python .venv-gaze/bin/python; do
-  "$py" -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
-  "$py" -c "import torch; print(torch.__version__); assert torch.cuda.is_available()"
-done
 g++ --version
 nvcc --version
 ```
 
-The [ray caster](../m2gte/perception/scene/surfaces/native/depth_cast.cpp) builds on first use. Set `CXX` to another compatible compiler if needed. Use a CUDA toolkit compatible with your PyTorch build for upstream extensions.
+Install matching PyTorch builds in both environments. This example uses CUDA 12.8. For other CUDA versions, see the [PyTorch installer](https://pytorch.org/get-started/locally/).
 
-### Scene environment
+```bash
+for py in python .venv-gaze/bin/python; do
+  "$py" -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+  "$py" -c "import torch; print(torch.__version__); assert torch.cuda.is_available()"
+done
+```
 
-Clone the following projects next to this repository. If you already have a checkout, use its path in the installation commands and in the [preparation options](reproduction.md#prepare-captures).
+## Model dependencies
+
+Clone the upstream repositories alongside M2Gaze. Skip any clones you already have at these paths.
 
 ```bash
 git clone https://github.com/ut-vision/UniGaze.git ../UniGaze
 git clone https://github.com/microsoft/MoGe.git ../MoGe
 git clone https://github.com/facebookresearch/sam2.git ../sam2
+
 python -m pip install -r requirements.txt face-alignment==1.5.0 \
   "kornia>=0.8,<0.9" open3d==0.19.0 safetensors timm==1.0.30 huggingface-hub
 python -m pip install -e ../MoGe -e ../sam2
-```
-
-See [MoGe-3](https://github.com/microsoft/MoGe) and [SAM 2.1](https://github.com/facebookresearch/sam2) for platform-specific build requirements.
-
-### UniGaze environment
-
-```bash
 .venv-gaze/bin/python -m pip install -r requirements.txt huggingface-hub safetensors timm==0.3.2
 ```
 
-Keep the scene environment active. `prepare.py` starts the gaze interpreter for you.
+The [ray caster](../m2gte/perception/scene/surfaces/native/depth_cast.cpp) compiles on first use. Set `CXX` if you need a different C++17 compiler.
 
-### Download and check weights
+## Download and check weights
 
-Read the [model sources and terms](checkpoints.md). The helper fetches five files from fixed upstream revisions using the Hugging Face Hub client. It checks the original hashes before installing the files under `../weights/`. Allow space for both the Hub cache and the local copies. If you prefer manual downloads, skip the first command.
+Download the five frozen backbones to `../weights/` and verify their [checksums](../m2gte/perception/assets/backbone_checksums.json). The M2GTE selector weights are produced by [training](reproduction.md#train-and-evaluate).
 
 ```bash
 python tools/download_backbones.py
 python tools/check_backbones.py --weights ../weights --unigaze-repo ../UniGaze
 ```
 
-[Face Alignment](https://github.com/1adrianb/face-alignment) fetches its own S3FD and FAN weights. The first run may require network access.
+For manual installation, follow the upstream terms, save the files under the names below and run the second command.
 
-### Run the unit tests
+| Stage | Source and upstream file | Filename in `--weights` |
+| --- | --- | --- |
+| Gaze | [UniGaze H/14 Joint](https://huggingface.co/UniGaze/UniGaze-models/tree/main) · `unigaze_h14_joint.safetensors` | `unigaze_h14_joint.safetensors` |
+| Depth | [MoGe-3 ViT-L](https://huggingface.co/microsoft/moge-3-vitl/tree/main) · `model.pt` | `moge_model.pt` |
+| Appearance | [DINOv3 ViT-S/16, timm](https://huggingface.co/timm/vit_small_patch16_dinov3.lvd1689m/tree/main) · `model.safetensors` | `dino_model.safetensors` |
+| Masks | [SAM 2.1 Hiera Tiny](https://huggingface.co/facebook/sam2.1-hiera-tiny/tree/main) · `sam2.1_hiera_tiny.pt` | `sam2.1_hiera_tiny.pt` |
+| Correspondences | [Kornia LoFTR, updated indoor](https://huggingface.co/kornia/loftr/tree/main) · `loftr_indoor_ds_new.ckpt` | `loftr_indoor_ds_new.ckpt` |
+
+[Face Alignment](https://github.com/1adrianb/face-alignment) downloads S3FD and FAN weights separately on first use.
+
+## Verify the installation
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Next, [prepare the dataset](../README.md#data-preparation). To test a single capture first, see [Prepare captures](reproduction.md#prepare-captures).
+Next, [download the dataset](../README.md#data-preparation) and [prepare one capture](reproduction.md#prepare-captures) to check the RGB pipeline.

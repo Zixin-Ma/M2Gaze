@@ -18,7 +18,16 @@ Follow the [installation guide](guides/installation.md) to set up CUDA and downl
 
 ## Data Preparation
 
-Extract all three [M2Gaze](https://www.modelscope.cn/datasets/McCarthy/M2Gaze) groups into [`../M2Gaze_data/`](guides/dataset.md). Run once to generate 3D candidates and visual features from RGB images.
+Request access to [M2Gaze](https://www.modelscope.cn/datasets/McCarthy/M2Gaze) and follow the download guide in [English](guides/data-usage.md#full-download) or [简体中文](guides/data-usage.zh-CN.md#完整下载). Extract all three groups into a single directory next to the repository.
+
+```text
+../M2Gaze_data/
+├── group_01/
+├── group_02/
+└── group_03/
+```
+
+From the repository root, [prepare the 3D candidates and visual features](guides/reproduction.md#prepare-captures) once.
 
 ```bash
 python prepare.py
@@ -34,11 +43,13 @@ python train.py
 
 ## Evaluation
 
-Evaluate the [checkpoints](guides/checkpoints.md#m2gte-selector) saved by `train.py` on their held-out groups.
+Evaluate each trained selector on its held-out group.
 
 ```bash
 python evaluate.py --checkpoints checkpoints
 ```
+
+[Metrics and output files](guides/reproduction.md#reading-the-results) · [Single-capture inference](guides/inference.md)
 
 ## TODO
 
