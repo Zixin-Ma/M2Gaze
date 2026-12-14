@@ -18,8 +18,6 @@ The dataset covers **24 identities, 6,000 synchronized instants, 60,000 RGB imag
 
 The arrows on the left show the direction of each eye. The matching markers on the right show where each 3D target projects onto the road view. Orange identifies the driver and blue the front passenger.
 
-In **10,828 events (54.69%)**, at least one camera sees both eyes and at least one camera sees the target, but no single camera sees both eyes and the target together.
-
 | Level | Annotations | File |
 | --- | --- | --- |
 | Run | Identities, seats, camera intrinsics and extrinsics | `manifest.json` |
