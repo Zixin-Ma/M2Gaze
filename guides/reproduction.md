@@ -42,4 +42,4 @@ The original candidate and feature files are unavailable. Rebuilding them from R
 
 ## Recompute the published metrics
 
-To check the M2GTE row in [Table 1](https://zixin-ma.github.io/M2Gaze/#results), run `python evaluate.py --replay` with NumPy, SciPy and the extracted annotations. This scores [saved predictions](../benchmark/predictions.json.gz) without running the model and writes `runs/m2gte/replay.json`. To read the three ZIPs directly, add `--data-root ../M2Gaze_download`.
+To check the M2GTE row in [Table 1](https://arxiv.org/pdf/2612.20092), run `python evaluate.py --replay` with NumPy, SciPy and the extracted annotations. This scores [saved predictions](../benchmark/predictions.json.gz) without running the model and writes `runs/m2gte/replay.json`. To read the three ZIPs directly, add `--data-root ../M2Gaze_download`.

@@ -1,6 +1,6 @@
 # M2Gaze: Multi-Occupant 3D Gaze Target Estimation Across Cabin and Road Views
 
-[简体中文](https://www.modelscope.cn/datasets/McCarthy/M2Gaze) · **English**　|　[Project](https://zixin-ma.github.io/M2Gaze/) · [Abstract](https://zixin-ma.github.io/M2Gaze/#abstract) · [Code](https://github.com/Zixin-Ma/M2Gaze) · [User guide](https://github.com/Zixin-Ma/M2Gaze/blob/main/guides/data-usage.md)
+[简体中文](https://www.modelscope.cn/datasets/McCarthy/M2Gaze) · **English**　|　[Project](https://zixin-ma.github.io/M2Gaze/) · [Paper (PDF)](https://arxiv.org/pdf/2612.20092) · [Code](https://github.com/Zixin-Ma/M2Gaze) · [User guide](https://github.com/Zixin-Ma/M2Gaze/blob/main/guides/data-usage.md)
 
 M2Gaze is a synthetic dataset for estimating where drivers and passengers look in 3D. Given **four cabin views, six exterior views and camera calibration**, the task is to predict a 3D point for each occupant. Targets range from the instrument cluster and other occupants to pedestrians and vehicles on the road.
 
@@ -71,6 +71,10 @@ The benchmark reports 2D projection error, 3D localization error and output rate
 **Scope**　M2Gaze uses Unreal Engine 5.8, City Sample and MetaHuman. The folds test generalization to new identities in the same simulated environment. Performance on real roads requires separate validation.
 
 ## Citation and license
+
+**Paper** · [arXiv:2612.20092](https://arxiv.org/abs/2612.20092) · [BibTeX](../README.md#citation)
+
+**Dataset**
 
 ```bibtex
 @misc{ma2026m2gaze,

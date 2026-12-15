@@ -208,6 +208,10 @@ python M2Gaze_data/tools/reproduce_dataset_statistics.py M2Gaze_data --output re
 
 ## Citation and license
 
+**Paper** · [arXiv:2612.20092](https://arxiv.org/abs/2612.20092) · [PDF](https://arxiv.org/pdf/2612.20092) · [BibTeX](../README.md#citation)
+
+**Dataset**
+
 > Zixin Ma (2026). *M2Gaze Dataset*. Release `public_release_cleanup_v1_20261005`. [ModelScope](https://www.modelscope.cn/datasets/McCarthy/M2Gaze).
 
 The original annotations, documentation, database arrangement and supplied Python reader and examples are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). For noncommercial use, credit the author, link to the license and indicate changes. See [LICENSE.md](https://www.modelscope.cn/datasets/McCarthy/M2Gaze/file/view/master/LICENSE.md?status=1) for third-party assets and trademarks.
