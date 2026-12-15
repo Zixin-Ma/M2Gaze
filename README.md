@@ -1,7 +1,7 @@
 <h1 align="center">M2Gaze: Multi-Occupant 3D Gaze Target Estimation Across Cabin and Road Views</h1>
 
 <p align="center">
-  <a href="https://arxiv.org/pdf/2612.20092"><img src="https://img.shields.io/badge/Paper-arXiv-b31b1b" alt="M2Gaze paper on arXiv (PDF)"></a>
+  <a href="https://arxiv.org/abs/2612.20092"><img src="https://img.shields.io/badge/arXiv-2612.20092-b31b1b" alt="arXiv:2612.20092"></a>
   <a href="https://zixin-ma.github.io/M2Gaze/"><img src="https://img.shields.io/badge/Project%20Page-007ec6" alt="Project page"></a>
   <a href="https://www.modelscope.cn/datasets/McCarthy/M2Gaze"><img src="https://img.shields.io/badge/ModelScope-Dataset-e6b800" alt="M2Gaze dataset on ModelScope"></a>
   <a href="https://creativecommons.org/licenses/by-nc/4.0/"><img src="https://img.shields.io/badge/Dataset%20License-CC%20BY--NC%204.0-7cb719" alt="Dataset license — CC BY-NC 4.0"></a>
@@ -53,7 +53,7 @@ python evaluate.py --checkpoints checkpoints
 
 ## Citation
 
-If you use M2Gaze or M2GTE in your research, please cite our [paper](https://arxiv.org/pdf/2612.20092) ([arXiv:2612.20092](https://arxiv.org/abs/2612.20092)).
+If you use M2Gaze or M2GTE in your research, please cite our paper on [arXiv:2612.20092](https://arxiv.org/abs/2612.20092).
 
 <details>
 <summary>BibTeX</summary>

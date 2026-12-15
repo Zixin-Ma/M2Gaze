@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#ffffff">
   <title>M2Gaze: Multi-Occupant 3D Gaze Target Estimation Across Cabin and Road Views</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,8 +32,7 @@
       </p>
       <nav class="project-links" aria-label="Project links">
         <a href="https://arxiv.org/pdf/2612.20092">Paper (PDF)</a>
-        <a href="#abstract">Abstract</a>
-        <a href="https://arxiv.org/bibtex/2612.20092">BibTeX</a>
+        <a href="https://arxiv.org/abs/2612.20092">arXiv</a>
         <a href="https://github.com/Zixin-Ma/M2Gaze">GitHub</a>
         <a href="https://www.modelscope.cn/datasets/McCarthy/M2Gaze">Dataset</a>
       </nav>
@@ -190,6 +189,56 @@
         </figure>
       </div>
     </section>
+
+    <section class="section section-tinted" id="citation" aria-labelledby="citation-title">
+      <div class="shell">
+        <h2 id="citation-title">Citation</h2>
+        <div class="citation-box">
+          <div class="citation-tools">
+            <a href="https://arxiv.org/bibtex/2612.20092">BibTeX on arXiv</a>
+            <button type="button" id="copy-bibtex" hidden>Copy BibTeX</button>
+          </div>
+          <pre><code id="bibtex">@misc{ma2026m2gazemultioccupant3dgaze,
+  title         = {{M2Gaze}: Multi-Occupant {3D} Gaze Target Estimation Across Cabin and Road Views},
+  author        = {Zixin Ma and Chengqing Bu and Mengxue Qu and Yan Fang and
+                   Yuyao Huang and Shijun Li and Yixin Yang and
+                   Yao Zhao and Yunchao Wei},
+  year          = {2026},
+  eprint        = {2612.20092},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.20092}
+}</code></pre>
+          <p id="copy-status" role="status"></p>
+        </div>
+      </div>
+    </section>
   </main>
+  <script>
+    const copyButton = document.getElementById('copy-bibtex');
+    const citation = document.getElementById('bibtex');
+    const copyStatus = document.getElementById('copy-status');
+    let resetTimer;
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      clearTimeout(resetTimer);
+      try {
+        await navigator.clipboard.writeText(citation.textContent);
+        copyButton.textContent = 'Copied!';
+        copyStatus.textContent = 'BibTeX copied to clipboard.';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(citation);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyStatus.textContent = 'BibTeX selected. Use your device’s Copy command.';
+      }
+      resetTimer = setTimeout(() => {
+        copyButton.textContent = 'Copy BibTeX';
+        copyStatus.textContent = '';
+      }, 3500);
+    });
+  </script>
 </body>
 </html>

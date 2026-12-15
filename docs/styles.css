@@ -241,6 +241,49 @@ h2 {
 .transfer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.4rem; }
 .transfer img { aspect-ratio: 1.65; object-fit: contain; }
 
+.citation-box {
+  max-width: 54rem;
+  margin-inline: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+.citation-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .91rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.citation-tools a { text-underline-offset: .2em; }
+#copy-bibtex {
+  padding: .55rem .9rem;
+  min-width: 7.75rem;
+  border: 0;
+  border-radius: 100vw;
+  font: inherit;
+  cursor: pointer;
+  color: #fff;
+  background: #282d2c;
+}
+#copy-bibtex:hover { background: var(--accent); }
+#copy-bibtex:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.citation-box pre {
+  margin: 0;
+  padding: clamp(.9rem, 2vw, 1.4rem);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: .88rem/1.65 ui-monospace, Consolas, monospace;
+  color: var(--body);
+}
+#copy-status { font-size: .9rem; color: var(--accent); }
+#copy-status:not(:empty) { padding: 0 1rem 1rem; }
+
 @media (max-width: 820px) {
   .comparisons { grid-template-columns: 1fr; padding: 0; }
   .comparisons section { display: block; padding-block: 1.4rem; }
@@ -248,6 +291,8 @@ h2 {
 }
 
 @media (max-width: 560px) {
+  .project-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 22rem; margin-inline: auto; }
+  .project-links a { justify-content: center; padding-inline: .5rem; }
   .shell { width: calc(100% - 2rem); }
   .authors { text-wrap: balance; }
   .view-pair, .transfer { grid-template-columns: 1fr; }
